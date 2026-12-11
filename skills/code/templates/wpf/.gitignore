@@ -1,6 +1,0 @@
-bin/
-obj/
-.vs/
-deployment/publish/
-deployment/packages/
-*.user

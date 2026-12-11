@@ -74,8 +74,7 @@ English; comments follow the repository's language. 4. `.cmd`/`.ps1` output: Eng
    Core Razor + PostgreSQL). Anything else → stop and ask. An existing repository fixes the
    stack; never rewrite it unprompted.
 2. **TRACK A — new product:** the full pipeline, `product/references/phases.md`. The code starts
-   from the **bundled starter** in `templates/` beside this file — never from an empty folder and
-   never from another product's repository [TPL].
+   from the structure in [TPL] — never from another product's repository.
 3. **TRACK B — change to an existing product:** read the project memory and the affected
    files → `[B-1] الأثر` what changes, what it touches, what could break (≤5 lines) →
    `[B-2] التنفيذ` → `[B-3] الفحص` of what was touched: both themes, both languages, direction,
@@ -84,23 +83,20 @@ English; comments follow the repository's language. 4. `.cmd`/`.ps1` output: Eng
    multi-screen commercial. S runs `[FT-1] concept · [FT-2] blueprint + S1/S3/S4/S5/S6 ·
    [FT-3] plan · [IMPL] · [REVIEW]`.
 
-## [TPL] Bundled starters — the first code of every new product
+## [TPL] Starting structure — the first code of every new product
 
-Complete, running products that already follow every rule here; the work is adding the product's
-own screens, not rebuilding the shell. Copy, then rename — never edit the starter in place.
+This edition ships rules, not starter projects. Build the first code of a new product in this order,
+and show it running before adding the product's own screens:
 
-| Platform | Starter | Start command |
-|---|---|---|
-| WPF | `templates/wpf` — shell, both themes (instant switch), both languages, in-window dialogs, list screen, settings, backups, About, printing (PDF = printer = preview), Excel/PDF/print per page, publish script, installer | `.\tools\new-product.ps1 -Name <Name> -Destination <folder>` |
-| Web (PHP) | `templates/web` — installer, split sign-in [DS-15], users, roles × permissions, settings (identity, contact, social links, logo, dashboard cover), backups, About, list screen with search/Excel/print, both themes and languages, the effects layer and image blocks [DS-18] [DS-19] (dashboard hero, section blocks, 3D scene), 13 test files | copy the folder; local run: `php -S localhost:8770 -t public tests/dev/router.php` (SQLite, no MySQL needed) |
-| LAN server (ASP.NET Core) | `templates/lan` — one installer puts PostgreSQL 16 and the web server on a company PC as Windows services, tray Server Manager (status, backups, QR for phones), split sign-in [DS-15], users, roles × permissions, password policy, audit trail with hash chain, settings (identity, contact, social links, logo, print paper), backups, About, list screen with search/sort/print/PDF/CSV, both themes and languages, domain + setup + integration tests | copy the folder; local run: `tools\dev-db.ps1 init -PgBin <pg16>\bin` then `dotnet run --project src/StarterLan.Web` |
-
-1. Read the starter's `README.md` first: what is ready, the rename steps, how to verify.
-2. Replace the sample entity (`Items` / `products`) with the product's own; keep its structure
-   (list → sheet/form → validation → export) for every new entity.
-3. Verify with the starter's own tool before delivery: WPF `<NAME>_SNAPSHOT` renders every page,
-   tab and dialog to PNG + PDF in both languages × both themes; web — the tests plus the browser
-   at 360 / 768 / 1440 [DS-13].
+1. Repository layout and build files from `references/engineering.md`.
+2. The shell from `design`: window or layout, sidebar, both themes with an instant switch, both
+   languages and directions, in-window dialogs [DS-17], the sign-in screen [DS-15] and About.
+3. One sample entity end to end: list → sheet/form → validation → export. Every later entity
+   copies its structure.
+4. Fonts: Cairo for text, from its official source (Google Fonts), embedded in the product as a
+   resource; the user downloads them, never a script.
+5. Verify before delivery: every page, tab and dialog in both languages × both themes, and the
+   web at 360 / 768 / 1440 [DS-13].
 
 ## [OUT] Output contract
 

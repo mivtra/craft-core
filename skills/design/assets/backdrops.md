@@ -1,3 +1,8 @@
+# Backdrop generator
+
+Save the page below as `backdrops.html` and open it in a browser. It draws with canvas only, so every image is original and free of licences.
+
+```html
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -264,3 +269,4 @@
 </script>
 </body>
 </html>
+```

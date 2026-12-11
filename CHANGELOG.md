@@ -9,5 +9,8 @@ core 1.3.1 (`code`, `design`, `studio`), which stays unchanged at https://github
   and diacritized spoken scripts, pronunciation table, voice card, timing) and syncs the voiceover
   file the user records. Photos come from the user or from free licensed photo sites.
 - `code` describes the full edition without a purchase link.
+- Text and images only, as the directory requires: the starter projects stay in the other
+  editions, and `code` [TPL] gives the order for building a new product from the rules. The
+  backdrop generator ships as `design/assets/backdrops.md`, holding the page in a fenced block.
 - New `PRIVACY.md` and `SECURITY.md`; `plugin.json` carries the icon, repository, documentation,
   support and privacy links.

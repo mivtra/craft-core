@@ -18,7 +18,7 @@ in one line). Design never loads the other two.
 | `references/wpf-traps.md` | A WPF render looks wrong and the cause is not obvious |
 | `references/ui-structure.md` | Menus, status bar, context actions, localization, accessibility — tags `[UI-n]` |
 | `references/effects.md` | Effects, glass, spectral hues, the 3D scene, image blocks — [DS-18] [DS-19] in detail |
-| `assets/backdrops.html` | Generating a backdrop image for a block (open it in a browser) [DS-19] |
+| `assets/backdrops.md` | Generating a backdrop image for a block (save the page it holds, open it in a browser) [DS-19] |
 
 ## [DS-0] Owner decisions — fixed
 
@@ -253,8 +253,8 @@ a centered in-window card [DS-17] with the layout of `Shared` `{Brand}.Ui.Views.
 
 ## [DS-15] Login — the split screen
 
-The sign-in screen of the proven web product, matched exactly. Built
-ready in `code/templates/web/app/Views/layouts/auth.php`; WPF draws the same layout in its own
+The sign-in screen of the proven web product, matched exactly. Web and
+WPF draw the same layout in its own
 window [DS-17].
 1. **Full screen, two panels**: brand side 46 % at the reading start (right in Arabic), form side
    54 % at the end. Self-contained page (its own palette and inline icons), so it renders before
@@ -377,9 +377,8 @@ Blocks — the dashboard hero, section cards, empty states, previews — may car
 their content.
 
 1. **Source, in this order**: the owner's own picture uploaded in Settings (the cover, tab
-   «الهوية والتواصل»: wide, ≥ 1600×640, no text in it) → the bundled backdrops
-   (`code/templates/web/public/assets/img/blocks/`, one file per theme) or new ones made with
-   `assets/backdrops.html` (city · grid · orbit · aurora · waves, in the four hues) → licensed
+   «الهوية والتواصل»: wide, ≥ 1600×640, no text in it) → new backdrops made with
+   `assets/backdrops.md` (city · grid · orbit · aurora · waves, in the four hues) → licensed
    stock **downloaded into the product**, its licence noted in the repository. Never hotlinked,
    never another product's screenshot, no logos, no people's faces unless the owner supplies them.
 2. **A scrim is mandatory** (`.media__scrim`): `--scrim-block` rises from the bottom of a card,

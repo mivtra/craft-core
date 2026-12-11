@@ -60,7 +60,7 @@ current theme. The owner's cover: `BrandLogo::COVER`, served from `brand/logo/co
 
 ## Backdrop generator
 
-`design/assets/backdrops.html` — open it in a browser, pick a style (city · grid · orbit ·
+`design/assets/backdrops.md` holds the page: save it as `backdrops.html`, open it in a browser, pick a style (city · grid · orbit ·
 aurora · waves), theme, hue, size and seed, then Download (WebP). It draws with canvas only, so
 the result is original and free of licences. `window.renderBackdrop({style, theme, accent, w, h, seed})`
 returns a data URL for scripted batches. Hero 1600×640, tiles 960×540, quality 0.82.

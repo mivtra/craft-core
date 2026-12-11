@@ -12,7 +12,7 @@ Arabic social-media content with voice scripts and short videos.
 
 | Skill | What it does | ماذا تفعل |
 |---|---|---|
-| `code` | Routes the request and applies the code, security and repository rules for C# WPF and web (PHP or ASP.NET Core). Ships a ready WPF starter. | توجّه الطلب وتطبّق قواعد الكود والأمان لبرامج WPF والويب، ومعها قالب WPF جاهز. |
+| `code` | Routes the request and applies the code, security and repository rules for C# WPF and web (PHP or ASP.NET Core), and the order in which a new product is built. | توجّه الطلب وتطبّق قواعد الكود والأمان لبرامج WPF والويب، وترتيب بناء أي برنامج جديد. |
 | `design` | One visual identity for every screen: Cairo font, light and dark, Arabic and English, RTL and LTR, alignment, motion and responsive fit. | هوية بصرية واحدة لكل شاشة: خط Cairo، فاتح وداكن، عربي وإنجليزي، محاذاة وحركة وتجاوب. |
 | `studio` | Arabic ads, posts and short videos for the Gulf market: dialect choice, diacritized voice scripts, pronunciation tables, platform sizes, animated posts. It syncs the voiceover you record into the video. | إعلانات ومنشورات وفيديوهات عربية قصيرة: اختيار اللهجة، ونص صوتي مشكول، وجدول نطق، ومقاسات المنصات، ومنشورات متحركة. ويدمج التعليق الصوتي الذي تسجّله في الفيديو. |
 

@@ -2,7 +2,7 @@
 
 **Mivtra Craft collects no data.**
 
-- The plugin is a set of skills: text instructions, reference files and a WPF starter project.
+- The plugin is a set of skills: text instructions and reference files.
   It has no server, no analytics, no telemetry, no hooks and no MCP server of its own.
 - Nothing you write to Claude, and nothing Claude produces with these skills, is sent to Mivtra.
 - Your brand details (name, e-mail, site, logo) are saved only on your own computer, in
@@ -12,7 +12,7 @@
 
 **لا تجمع Mivtra Craft أي بيانات.**
 
-- الإضافة مهارات فقط: تعليمات نصية وملفات مرجعية وقالب مشروع WPF. لا خادم لها، ولا تحليلات، ولا
+- الإضافة مهارات فقط: تعليمات نصية وملفات مرجعية. لا خادم لها، ولا تحليلات، ولا
   تتبّع، ولا hooks، ولا خادم MCP خاص بها.
 - لا يُرسل إلى Mivtra شيء مما تكتبه لـ Claude أو مما ينتجه بهذه المهارات.
 - بيانات علامتك (الاسم والبريد والموقع والشعار) تُحفظ على جهازك فقط، في
