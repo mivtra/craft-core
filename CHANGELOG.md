@@ -12,5 +12,8 @@ core 1.3.1 (`code`, `design`, `studio`), which stays unchanged at https://github
 - Text and images only, as the directory requires: the starter projects stay in the other
   editions, and `code` [TPL] gives the order for building a new product from the rules. The
   backdrop generator ships as `design/assets/backdrops.md`, holding the page in a fenced block.
+- `design`: table columns align by content (text at the reading start, numbers, dates and codes
+  centered, the header following its cells); status pills share one fixed width; every cell,
+  header, pill and badge keeps at least 12 px on each side.
 - New `PRIVACY.md` and `SECURITY.md`; `plugin.json` carries the icon, repository, documentation,
   support and privacy links.
