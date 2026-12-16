@@ -1,7 +1,7 @@
 {
   "name": "mivtra-craft",
   "displayName": "Mivtra Craft",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Arabic-first skills for building complete products: WPF desktop and web apps with one design identity (RTL, light + dark), sound code and security rules, and Arabic social content with voice scripts and short videos.",
   "author": {
     "name": "Mivtra",
@@ -19,7 +19,6 @@
     "design-system",
     "creative"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/mivtra/craft-core#readme",
   "supportUrl": "https://github.com/mivtra/craft-core/issues",
   "privacyPolicyUrl": "https://github.com/mivtra/craft-core/blob/main/PRIVACY.md"

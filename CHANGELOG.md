@@ -1,5 +1,10 @@
 # Changelog — Mivtra Craft (directory edition)
 
+## 1.4.1
+
+- The plugin ships no images at all: the icon and the `icon` field in `plugin.json` are removed,
+  as the directory requires of a new plugin. The skills are text only.
+
 ## 1.4.0
 
 First edition prepared for the Claude plugin directory. Built from the same source as the free
@@ -15,5 +20,5 @@ core 1.3.1 (`code`, `design`, `studio`), which stays unchanged at https://github
 - `design`: table columns align by content (text at the reading start, numbers, dates and codes
   centered, the header following its cells); status pills share one fixed width; every cell,
   header, pill and badge keeps at least 12 px on each side.
-- New `PRIVACY.md` and `SECURITY.md`; `plugin.json` carries the icon, repository, documentation,
+- New `PRIVACY.md` and `SECURITY.md`; `plugin.json` carries the repository, documentation,
   support and privacy links.
