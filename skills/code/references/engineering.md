@@ -56,7 +56,7 @@ Performance discipline that does apply:
 
 **[ENG-20]** Design for failure. Every operation that can fail declares what happens when it does: recover | retry | roll back | inform the user. Destructive operations are confirmable and reversible where feasible. Data writes are atomic (write temp → flush → replace) so an interruption never leaves a half-written file or database. A global handler (`DispatcherUnhandledException`, `AppDomain.UnhandledException`, `TaskScheduler.UnobservedTaskException`) catches what escapes: logs the full detail, shows one localized, non-blaming message, and keeps the app alive when it safely can [0.5.7].
 **[ENG-21]** Logging, self-contained:
-1. Rolling file log — WPF `AppData\Roaming\<AppNameLatin>\logs`; web `storage/logs/` outside the public root, denied by the server — size-capped, oldest deleted, never in the install or public folder [PKG-16].
+1. Rolling file log — WPF `AppData/Roaming/<AppNameLatin>/logs`; web `storage/logs/` outside the public root, denied by the server — size-capped, oldest deleted, never in the install or public folder [PKG-16].
 2. Levels: DEBUG (internal state) | INFO (operational) | WARN (recoverable) | ERROR (needs attention).
 3. Each entry: UTC timestamp | level | component | operation | message | exception detail with stack | operation correlation id for multi-step work.
 4. A log viewer reachable from Help → open the log folder or an in-app viewer window, so the user can send a diagnostic without hunting for files.
@@ -74,7 +74,7 @@ Performance discipline that does apply:
 **[ENG-26]** Outbound network calls (update check, activation) use HTTPS with certificate validation intact, an explicit timeout, and graceful offline behavior with a localized message. Never disable certificate validation.
 **[ENG-27]** Log sanitization: passwords, tokens, license keys, and personal data never reach a log line. Redact at the call site, not in a post-processing pass.
 **[ENG-28]** Critical operations (delete, bulk edit, permission change, license activation, data export) produce an audit record: who | what | when | outcome — stored where the user cannot silently rewrite it.
-**[ENG-29]** Output sanitization: exported CSV/Excel cells starting with `= + - @` are neutralized (formula injection); file names and paths built from user data are sanitized against traversal and invalid characters; imported HTML/XML is never rendered raw.
+**[ENG-29]** Output sanitization: exported CSV/Excel cells starting with an equals, plus, minus or at sign are neutralized (formula injection); file names and paths built from user data are sanitized against traversal and invalid characters; imported HTML/XML is never rendered raw.
 
 ---
 
@@ -98,7 +98,7 @@ per computer (it differs from one computer to another) and is never written into
 the one requirement is that `Shared` sits beside every product, because each resolves
 the `SharedRoot` property as `..\Shared\`.
 
-```
+```text
 <parent>/
 ├── Shared/                      ONE repository beside the products
 │   ├── Common.props  Publish.props  Installer.common.iss
@@ -127,7 +127,7 @@ Rules that follow from it:
    `bin\` and `obj\` are never created by hand and never committed.
 2. **`Directory.Build.props` anchors both roots.** `ProjectRoot` keeps every published artifact
    inside the product's own repository; `SharedRoot` points at `..\Shared\` and can be
-   overridden by setting that property to another path. Never reach `Shared` by counting `..\` — one added folder level
+   overridden by setting that property to another path. Never reach `Shared` by counting parent folders — one added folder level
    silently breaks every project that does.
 3. **A missing `Shared` must fail with an explicit message, not silently.** Without that guard
    `restore` skips the Shared references with a single "not found" line, then compilation collapses
@@ -140,7 +140,7 @@ Rules that follow from it:
 6. The publish script in `tools\` is the one release path. Publish first, compile the installer second —
    never the reverse, or the installer packages the previous build.
 7. Paths are relative — no absolute or personal path in any script or project file [PKG-23].
-8. User data lives in `AppData\Roaming\<AppNameLatin>`, never inside the repository [PKG-16].
+8. User data lives in `AppData/Roaming/<AppNameLatin>`, never inside the repository [PKG-16].
 9. **Empty folders that are part of the structure carry a `.gitkeep`** — Git does not track empty
    directories, so the layout otherwise arrives incomplete to whoever clones it.
 10. On an existing repository with a different layout, do not restructure it unprompted [TRACK-B]
@@ -168,7 +168,7 @@ Rules that follow from it:
 escaped at render (`e` / Razor encoding) — raw HTML from data is a defect.
 **[ENG-W2]** Passwords hashed with the platform's password hasher (PHP `password_hash`, ASP.NET
 `PasswordHasher`); login attempts throttled per account and IP; sessions regenerated on login,
-`HttpOnly` + `SameSite=Lax` + `Secure` cookies.
+`HttpOnly`, `Secure` and `SameSite` (Lax) cookies.
 **[ENG-W3]** Password reset by email: single-use, hashed, time-limited token (≤60 min); the
 response never reveals whether an account exists [PRD-6].
 **[ENG-W4]** Permissions checked on the server for every action and every row, never only by

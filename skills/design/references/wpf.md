@@ -112,7 +112,7 @@ Small controls 28 not 24 (Cairo line box) · 1px border on every field · field 
 ## Verification
 
 Probe: `--ar` `--en` `--light` `--menu` `--popups` `--hc-black` `--hc-white` `--hc`. Capture:
-the `capture-window` tool in `<Shared>\tools`, run on the product's process for every window
+the `capture-window` tool in the `tools` folder of `Shared`, run on the product's process for every window
 (products on the standard sizes give it their control heights 30 / 35 / 35 and button width 112). Fail on: control < 28 · text container below
 the line-box law · button > 240 (shorten label, never trim) · literal hex/size/`Padding` in
 `Views/` · control type without implicit style · theme file copied into a product.

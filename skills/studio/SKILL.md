@@ -23,7 +23,7 @@ description: "Arabic creative studio for the Saudi/Gulf market: ads, social and 
 
 قائمة المرجع (اختر منها ما ينقص فقط):
 
-```
+```text
 1. أي منصة؟ (Instagram · LinkedIn · WhatsApp Status · TikTok · Snapchat · X · YouTube · أخرى)
 2. ما الموضوع أو الفكرة الرئيسية؟
 3. لوحة الألوان — مقترح المهارة حسب الموضوع:
