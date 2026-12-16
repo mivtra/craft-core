@@ -96,7 +96,7 @@ Performance discipline that does apply:
 deviates, at any tier.** The repository root *is* the product root. The parent folder differs
 per computer (it differs from one computer to another) and is never written into any file;
 the one requirement is that `Shared` sits beside every product, because each resolves
-`$(SharedRoot)` as `..\Shared\`.
+the `SharedRoot` property as `..\Shared\`.
 
 ```
 <parent>/
@@ -126,8 +126,8 @@ Rules that follow from it:
 1. `src\` holds source only — no build output, no publish output, no scripts, no documents.
    `bin\` and `obj\` are never created by hand and never committed.
 2. **`Directory.Build.props` anchors both roots.** `ProjectRoot` keeps every published artifact
-   inside the product's own repository; `SharedRoot` points at `..\Shared\` and is overridable
-   with `-p:SharedRoot=<path>`. Never reach `Shared` by counting `..\` — one added folder level
+   inside the product's own repository; `SharedRoot` points at `..\Shared\` and can be
+   overridden by setting that property to another path. Never reach `Shared` by counting `..\` — one added folder level
    silently breaks every project that does.
 3. **A missing `Shared` must fail with an explicit message, not silently.** Without that guard
    `restore` skips the Shared references with a single "not found" line, then compilation collapses
@@ -199,7 +199,7 @@ type, random stored name, stored outside the public root, served only through a 
 with `Content-Disposition`; executable and script types refused.
 **[ENG-W15]** Money and quantities are computed on the server from stored prices; a price, total,
 discount or quantity posted by the client is never trusted.
-**[ENG-W16]** Production runs without debug: PHP `display_errors=0` with errors logged;
+**[ENG-W16]** Production runs without debug: PHP with `display_errors` off and errors logged;
 ASP.NET `Production` environment; generic localized error pages that never show a stack, query
 or path. The installer/setup route is removed or locked after first run.
 **[ENG-W17]** Nothing sensitive is reachable by URL: `.git`, environment files, config, `storage/`,
