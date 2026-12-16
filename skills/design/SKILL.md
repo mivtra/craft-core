@@ -232,7 +232,7 @@ a centered in-window card [DS-17] with the layout of `Shared` `{Brand}.Ui.Views.
 
 1. Every changed screen × **AR and EN** × **light and dark**. Web at 360 / 768 / 1024 / 1440.
    WPF: run the product (theme changes: `{Brand}.Ui.Probe`), capture with
-   `Shared/tools/capture-window.ps1`, read the `.txt` audit.
+   the `capture-window` tool in `Shared/tools`, read the `.txt` audit.
 2. Arabic test text: «مجموعة تجريبية بحروف نازلة» and «حدّ وشدّة وهمزة أُولى».
 3. **Fail on:** literal color/size outside the token file · second primary button · icon-only
    control without tooltip · text clipped or overlapping an icon · horizontal page scroll · an

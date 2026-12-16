@@ -1,5 +1,11 @@
 # Changelog — Mivtra Craft (directory edition)
 
+## 1.4.2
+
+- Plain wording for the directory text policy: no settings or sign-in file names, no shell
+  command lines, no system variables. The brand file lives in `mivtra-craft/brand.md` in the
+  user's home folder. The rules themselves are unchanged.
+
 ## 1.4.1
 
 - The plugin ships no images at all: the icon and the `icon` field in `plugin.json` are removed,

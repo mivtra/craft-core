@@ -56,7 +56,7 @@ Performance discipline that does apply:
 
 **[ENG-20]** Design for failure. Every operation that can fail declares what happens when it does: recover | retry | roll back | inform the user. Destructive operations are confirmable and reversible where feasible. Data writes are atomic (write temp → flush → replace) so an interruption never leaves a half-written file or database. A global handler (`DispatcherUnhandledException`, `AppDomain.UnhandledException`, `TaskScheduler.UnobservedTaskException`) catches what escapes: logs the full detail, shows one localized, non-blaming message, and keeps the app alive when it safely can [0.5.7].
 **[ENG-21]** Logging, self-contained:
-1. Rolling file log — WPF `%AppData%\<AppNameLatin>\logs\`; web `storage/logs/` outside the public root, denied by the server — size-capped, oldest deleted, never in the install or public folder [PKG-16].
+1. Rolling file log — WPF `AppData\Roaming\<AppNameLatin>\logs`; web `storage/logs/` outside the public root, denied by the server — size-capped, oldest deleted, never in the install or public folder [PKG-16].
 2. Levels: DEBUG (internal state) | INFO (operational) | WARN (recoverable) | ERROR (needs attention).
 3. Each entry: UTC timestamp | level | component | operation | message | exception detail with stack | operation correlation id for multi-step work.
 4. A log viewer reachable from Help → open the log folder or an in-app viewer window, so the user can send a diagnostic without hunting for files.
@@ -68,8 +68,8 @@ Performance discipline that does apply:
 ## SECURITY — DESKTOP THREAT SURFACE
 
 **[ENG-22]** Threat pass per component using STRIDE as a checklist, restricted to threats reachable in a local desktop context; classify every data element (public | internal | confidential | secret). Web/cloud-only threats are declared skipped, not silently ignored.
-**[ENG-23]** Least privilege: the application never requires administrator rights to run. Elevation belongs to the installer alone. It writes only to `%AppData%` and user-chosen paths — never to its install folder [PKG-16].
-**[ENG-24]** Confidential data at rest is protected: DPAPI (`ProtectedData`, CurrentUser scope) for credentials, tokens, and connection secrets; encrypted or access-restricted storage for sensitive records. Plaintext secrets in config, database, or source are defects.
+**[ENG-23]** Least privilege: the application never requires administrator rights to run. Elevation belongs to the installer alone. It writes only to the user's `AppData` folder and user-chosen paths — never to its install folder [PKG-16].
+**[ENG-24]** Confidential data at rest is protected: DPAPI (`ProtectedData`, CurrentUser scope) for passwords, tokens, and connection secrets; encrypted or access-restricted storage for sensitive records. Plaintext secrets in config, database, or source are defects.
 **[ENG-25]** All SQL is parameterized. String-concatenated SQL is a defect regardless of the input's apparent source.
 **[ENG-26]** Outbound network calls (update check, activation) use HTTPS with certificate validation intact, an explicit timeout, and graceful offline behavior with a localized message. Never disable certificate validation.
 **[ENG-27]** Log sanitization: passwords, tokens, license keys, and personal data never reach a log line. Redact at the call site, not in a post-processing pass.
@@ -107,7 +107,7 @@ the one requirement is that `Shared` sits beside every product, because each res
 │   └── {Brand}.Updates/          signed update manifests
 └── <AppNameLatin>/              one repository per product
     ├── .github/workflows/build.yml  .gitattributes  .gitignore
-    ├── AGENTS.md  README.md     where everything goes; read before the first edit
+    ├── README.md               where everything goes; read before the first edit
     ├── Directory.Build.props    ProjectRoot + SharedRoot; fails loudly when Shared is missing
     ├── <AppNameLatin>.slnx
     ├── assets/                  source art
@@ -116,7 +116,7 @@ the one requirement is that `Shared` sits beside every product, because each res
     ├── src/<AppNameLatin>/      App.xaml · app.manifest · Views/ ViewModels/ Models/ Services/
     │                            Helpers/ Lang/ Assets/ (App.ico, Fonts/) — no Themes/ copy [DS-1]
     ├── tests/<AppNameLatin>.Tests/
-    └── tools/publish.ps1        publish, and -Installer to compile the setup
+    └── tools/                  the one publish script, which also compiles the setup
 ```
 
 Web products keep the same root folders (`docs\plans\`, `tests\`, `tools\`) around their own
@@ -137,10 +137,10 @@ Rules that follow from it:
    — a second source of truth drifts silently and ships an untested build.
 5. `deployment\packages\` is append-only across releases; rollback means running the previous
    installer [P7.5]. Both `publish\` and `packages\` stay out of Git.
-6. `tools\publish.ps1` is the one release path. Publish first, compile the installer second —
+6. The publish script in `tools\` is the one release path. Publish first, compile the installer second —
    never the reverse, or the installer packages the previous build.
 7. Paths are relative — no absolute or personal path in any script or project file [PKG-23].
-8. User data lives in `%AppData%\<AppNameLatin>`, never inside the repository [PKG-16].
+8. User data lives in `AppData\Roaming\<AppNameLatin>`, never inside the repository [PKG-16].
 9. **Empty folders that are part of the structure carry a `.gitkeep`** — Git does not track empty
    directories, so the layout otherwise arrives incomplete to whoever clones it.
 10. On an existing repository with a different layout, do not restructure it unprompted [TRACK-B]
@@ -193,7 +193,7 @@ where it can be avoided), `X-Content-Type-Options: nosniff`, `Referrer-Policy:
 strict-origin-when-cross-origin`, `frame-ancestors 'none'` (or `X-Frame-Options: DENY`),
 `Permissions-Policy` limited to what is used; server version headers removed.
 **[ENG-W13]** CORS closed by default (same origin). An endpoint opened to another origin names
-that origin exactly; never `*` with credentials.
+that origin exactly; never `*` together with cookies or sign-in headers.
 **[ENG-W14]** Uploads: allow-list of extensions **and** MIME checked by content, size limit per
 type, random stored name, stored outside the public root, served only through a permission check
 with `Content-Disposition`; executable and script types refused.
@@ -202,14 +202,14 @@ discount or quantity posted by the client is never trusted.
 **[ENG-W16]** Production runs without debug: PHP `display_errors=0` with errors logged;
 ASP.NET `Production` environment; generic localized error pages that never show a stack, query
 or path. The installer/setup route is removed or locked after first run.
-**[ENG-W17]** Nothing sensitive is reachable by URL: `.git`, `.env`, config, `storage/`,
-backups, dumps, logs, `composer.*`, `vendor` internals, installers, `phpinfo`, one-shot scripts.
+**[ENG-W17]** Nothing sensitive is reachable by URL: `.git`, environment files, config, `storage/`,
+backups, dumps, logs, package manifests, `vendor` internals, installers, `phpinfo`, one-shot scripts.
 Each is checked with a real request that must return 403/404.
 **[ENG-W18]** Secrets: never in source, client code or Git; config files holding them are
 git-ignored with a committed `*.example`; the DB account has only the rights the app needs and the
 database port is not reachable from outside the host.
 **[ENG-W19]** Dependencies: no unused package; known-vulnerable packages updated before release
-(`composer audit`, `dotnet list package --vulnerable`, `npm audit` where used).
+(each package manager's own vulnerability audit, where used).
 **[ENG-W20]** Leaked secret = rotate it: on a key found in history or a public place, revoke and
 replace it, then purge it from history. **Exception: the update existing update signing key** — never rotated
 or replaced by Claude; report to the owner immediately, because installed clients trust only it.

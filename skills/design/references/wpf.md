@@ -4,7 +4,7 @@ Live source (values are read there, never restated here): `Shared/{Brand}.Ui/The
 `AppTheme.xaml` (merges Tokens → Icons → Controls) · `Tokens.xaml` (dark values) ·
 `Theming/LightTheme.cs` (light values, same keys) · `Theming/HighContrast.cs` (system-colour
 roles) · `Theming/ThemePreference.cs` · `Theming/DarkCaption.cs` · `{Brand}.Ui.Probe/` ·
-`tools/capture-window.ps1`.
+the `capture-window` tool in `tools/`.
 
 The WPF accent is Spectrum blue (`#4069FD` dark / `#3B63FB` light); change it only in `Shared`.
 
@@ -112,9 +112,8 @@ Small controls 28 not 24 (Cairo line box) · 1px border on every field · field 
 ## Verification
 
 Probe: `--ar` `--en` `--light` `--menu` `--popups` `--hc-black` `--hc-white` `--hc`. Capture:
-`powershell -NoProfile -ExecutionPolicy Bypass -File <Shared>\tools\capture-window.ps1 -Process <exe> -Out <png> -Which All`
-(Products on the standard sizes pass `-ControlHeightSmall 30 -ControlHeight 35 -ControlHeightLarge 35
--ButtonMinWidthValue 112 -ButtonMaxWidth 112`). Fail on: control < 28 · text container below
+the `capture-window` tool in `<Shared>\tools`, run on the product's process for every window
+(products on the standard sizes give it their control heights 30 / 35 / 35 and button width 112). Fail on: control < 28 · text container below
 the line-box law · button > 240 (shorten label, never trim) · literal hex/size/`Padding` in
 `Views/` · control type without implicit style · theme file copied into a product.
 

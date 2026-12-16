@@ -6,10 +6,10 @@ updates replace this folder.
 
 Where the brand file lives, first found wins:
 1. `docs/brand.md` in the current project (a per-product override);
-2. `~/.claude/mivtra-craft/brand.md` (the owner's default for every project).
+2. `mivtra-craft/brand.md` in the owner's home folder (the default for every project).
 
 No brand file yet → before the first value is needed, ask the owner for the missing values in
-one set of questions [product WF-12], create `~/.claude/mivtra-craft/brand.md` from the table
+one set of questions [product WF-12], create `mivtra-craft/brand.md` in the owner's home folder from the table
 below with the answers, and carry on. A value still unknown stays as its placeholder and is
 listed in the delivery report.
 

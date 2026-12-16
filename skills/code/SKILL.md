@@ -63,7 +63,7 @@ create it on first use. Read it before the first reply of a task.
 
 1. Skills and references: English. 2. Everything addressed to the owner — replies, questions,
 plans, reports, button labels, command descriptions — **{OwnerLanguage}** (default Arabic). 3. Identifiers and commits:
-English; comments follow the repository's language. 4. `.cmd`/`.ps1` output: English.
+English; comments follow the repository's language. 4. Script output: English.
 5. UI strings: localized resources only, AR + EN [UI-30].
 
 ## STEP 0 — route (one line, always first)

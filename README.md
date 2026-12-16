@@ -29,7 +29,7 @@ Arabic social-media content with voice scripts and short videos.
   sites. For voiceovers, `studio` delivers the diacritized script, the pronunciation table and a voice
   card ready to record, then syncs your recording into the video.
 - On the first product Claude asks for your brand (name, e-mail, site, logo) and saves it in
-  `~/.claude/mivtra-craft/brand.md`.
+  `mivtra-craft/brand.md` in your home folder.
 
 المهارات نصوص لا ترسل شيئًا ولا تجمع بيانات. هذه النسخة لا تولّد صورًا ولا صوتًا: الصور منك أو من
 مواقع صور مجانية مرخّصة، وللتعليق الصوتي تسلّمك `studio` النص المشكول وجدول النطق وبطاقة الصوت جاهزة
