@@ -96,7 +96,7 @@ Performance discipline that does apply:
 deviates, at any tier.** The repository root *is* the product root. The parent folder differs
 per computer (it differs from one computer to another) and is never written into any file;
 the one requirement is that `Shared` sits beside every product, because each resolves
-the `SharedRoot` property as `..\Shared\`.
+the `SharedRoot` property as `../Shared/`.
 
 ```text
 <parent>/
@@ -119,25 +119,25 @@ the `SharedRoot` property as `..\Shared\`.
     └── tools/                  the one publish script, which also compiles the setup
 ```
 
-Web products keep the same root folders (`docs\plans\`, `tests\`, `tools\`) around their own
-app layout (PHP: `app\ config\ lang\ public\ storage\`; ASP.NET: `src\<App>\` with `wwwroot\`).
+Web products keep the same root folders (`docs/plans/`, `tests/`, `tools/`) around their own
+app layout (PHP: `app/ config/ lang/ public/ storage/`; ASP.NET: `src/<App>/` with `wwwroot/`).
 
 Rules that follow from it:
-1. `src\` holds source only — no build output, no publish output, no scripts, no documents.
-   `bin\` and `obj\` are never created by hand and never committed.
+1. `src/` holds source only — no build output, no publish output, no scripts, no documents.
+   `bin/` and `obj/` are never created by hand and never committed.
 2. **`Directory.Build.props` anchors both roots.** `ProjectRoot` keeps every published artifact
-   inside the product's own repository; `SharedRoot` points at `..\Shared\` and can be
+   inside the product's own repository; `SharedRoot` points at `../Shared/` and can be
    overridden by setting that property to another path. Never reach `Shared` by counting parent folders — one added folder level
    silently breaks every project that does.
 3. **A missing `Shared` must fail with an explicit message, not silently.** Without that guard
    `restore` skips the Shared references with a single "not found" line, then compilation collapses
    into undefined-type errors that point nowhere near the cause.
-4. Publish policy lives in `Shared\Publish.props` and is imported by one line per product. Never
+4. Publish policy lives in `Shared/Publish.props` and is imported by one line per product. Never
    restate `RuntimeIdentifier`, `SelfContained`, `PublishReadyToRun` or `PublishDir` in a `.csproj`
    — a second source of truth drifts silently and ships an untested build.
-5. `deployment\packages\` is append-only across releases; rollback means running the previous
-   installer [P7.5]. Both `publish\` and `packages\` stay out of Git.
-6. The publish script in `tools\` is the one release path. Publish first, compile the installer second —
+5. `deployment/packages/` is append-only across releases; rollback means running the previous
+   installer [P7.5]. Both `publish/` and `packages/` stay out of Git.
+6. The publish script in `tools/` is the one release path. Publish first, compile the installer second —
    never the reverse, or the installer packages the previous build.
 7. Paths are relative — no absolute or personal path in any script or project file [PKG-23].
 8. User data lives in `AppData/Roaming/<AppNameLatin>`, never inside the repository [PKG-16].

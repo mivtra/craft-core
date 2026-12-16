@@ -1,6 +1,6 @@
 # Changelog — Mivtra Craft (directory edition)
 
-## 1.4.4
+## 1.4.5
 
 - Plain prose throughout, with the same values. The rules are unchanged.
 
