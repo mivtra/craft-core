@@ -1,8 +1,8 @@
 {
   "name": "mivtra-craft",
   "displayName": "Mivtra Craft",
-  "version": "1.4.6",
-  "description": "Arabic-first skills for building complete products: WPF desktop and web apps with one design identity (RTL, light + dark), sound code and security rules, and Arabic social content with voice scripts and short videos.",
+  "version": "1.4.7",
+  "description": "Skills for developers who build programs with Arabic and English interfaces (RTL and LTR, light and dark): WPF desktop and web apps with one design identity, sound code and security rules, and Arabic social content with voice scripts and short videos.",
   "author": {
     "name": "Mivtra",
     "url": "https://mivtra.com"

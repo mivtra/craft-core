@@ -1,5 +1,10 @@
 # Changelog — Mivtra Craft (directory edition)
 
+## 1.4.7
+
+- The description now says who the skills are for: people who build programs with Arabic and English
+  interfaces. The skills are unchanged.
+
 ## 1.4.6
 
 - `design`: the Craft look is the reference identity in both themes: vivid hues, a moving space

@@ -1,12 +1,13 @@
 # Mivtra Craft
 
-Arabic-first skills for building complete products with Claude: WPF desktop and web apps with
-one design identity (right-to-left, light and dark themes), sound code and security rules, and
-Arabic social-media content with voice scripts and short videos.
+Skills for developers who build programs with Arabic and English interfaces (right-to-left and
+left-to-right, light and dark themes), working with Claude: WPF desktop and web apps with one
+design identity, sound code and security rules, and Arabic social-media content with voice scripts
+and short videos.
 
-مهارات تبني مع Claude برامج عربية كاملة لسطح المكتب والويب: هوية تصميم واحدة باتجاه من اليمين
-إلى اليسار بثيمين فاتح وداكن، وقواعد كود وأمان، ومحتوى عربي للتواصل الاجتماعي مع نصوص صوتية
-مشكولة وفيديوهات قصيرة.
+مهارات موجّهة لمن يريد بناء برامج بواجهات عربية وإنجليزية مع Claude: سطح مكتب وويب بهوية تصميم
+واحدة باتجاهين (يمين لليسار ويسار لليمين) وثيمين فاتح وداكن، وقواعد كود وأمان، ومحتوى عربي
+للتواصل الاجتماعي مع نصوص صوتية مشكولة وفيديوهات قصيرة.
 
 ## Skills · المهارات
 
